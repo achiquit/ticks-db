@@ -26,7 +26,7 @@ ID,Grade,Count,Type
 14,5.9,83,Trad
 17,5.10a,0,NULL
 17,5.10a,60,Sport
-17,5.10a,87,Trad
+17,5.10a,88,Trad
 18,5.10b,0,NULL
 18,5.10b,25,Trad
 18,5.10b,41,Sport
@@ -40,10 +40,10 @@ ID,Grade,Count,Type
 22,5.11a,32,Trad
 22,5.11a,47,Sport
 23,5.11b,0,NULL
-23,5.11b,3,Trad
+23,5.11b,4,Trad
 23,5.11b,21,Sport
 24,5.11c,0,NULL
-24,5.11c,2,Trad
+24,5.11c,4,Trad
 24,5.11c,11,Sport
 25,5.11d,0,NULL
 25,5.11d,3,Trad
@@ -56,6 +56,7 @@ ID,Grade,Count,Type
 29,5.12c,0,NULL
 29,5.12c,1,Sport
 30,5.12d,0,NULL
+30,5.12d,1,Trad
 32,5.13a,0,NULL
 33,5.13b,0,NULL
 34,5.13c,0,NULL
