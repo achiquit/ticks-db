@@ -1,6 +1,13 @@
 SELECT
     COUNT(ticks.id) AS 'Laps',
-    climbs.name AS 'Climb',
+    (
+        CASE
+            WHEN climbs.url IS NULL THEN
+                (SELECT concat('<p>' || climbs.name || '</p'))
+            ELSE
+                (SELECT concat('<a href="' || climbs.url || '" target=_blank>' || climbs.name || '</a>'))
+            END
+    ) AS 'Climb',
     areas.area_name AS 'Area',
     (
         CASE
@@ -31,8 +38,7 @@ SELECT
             END
     ) AS 'Difficulty',
     SUM(CASE WHEN guided_id = -1 THEN 1 ELSE 0 END) AS 'Leisure Laps',
-    SUM(CASE WHEN guided_id != -1 THEN 1 ELSE 0 END) AS 'Guiding Laps',
-    climbs.url AS 'MP URL'
+    SUM(CASE WHEN guided_id != -1 THEN 1 ELSE 0 END) AS 'Guiding Laps'
 FROM
     ticks
 INNER JOIN
