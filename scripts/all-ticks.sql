@@ -1,6 +1,13 @@
 SELECT 
     ticks.date AS 'Date', 
-    climbs.name AS 'Climb', 
+    (
+        CASE
+            WHEN climbs.url IS NULL THEN
+                (SELECT concat('<p>' || climbs.name || '</p'))
+            ELSE
+                (SELECT concat('<a href="' || climbs.url || '" target=_blank>' || climbs.name || '</a>'))
+            END
+    ) AS 'Climb',
     (
         CASE
             WHEN climbs.danger IS -1 AND climbs.commitment IS -1 THEN
