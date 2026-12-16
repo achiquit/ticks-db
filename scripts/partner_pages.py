@@ -591,7 +591,7 @@ def guiding_page(cur: Cursor) -> None:
     all_ticks_guiding(cur)
     top_areas_guiding(cur)
 
-    template = env.get_template('partner_data.jinja')
+    template = env.get_template('partner_data.jinja./')
 
     with open(f'{website_loc}/partners/guiding/index.html', 'w+') as f:
         print(template.render(
